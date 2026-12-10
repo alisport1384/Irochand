@@ -1,11 +1,15 @@
 package com.alisport.irochand;
 
 import android.app.Activity;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import java.io.ByteArrayOutputStream;
@@ -49,6 +53,8 @@ public class MainActivity extends Activity {
     private Button tabReport;
     private Button btnRefresh;
     private TextView statusText;
+    private EditText taxInput;
+    private SharedPreferences prefs;
     private boolean boardTab = true;
     private int fetchSeq = 0;
 
@@ -66,7 +72,13 @@ public class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(true);
         settings.setAllowContentAccess(true);
-        webView.setWebViewClient(new WebViewClient());
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                view.postDelayed(() -> applyTaxToPage(), 350);
+            }
+        });
 
         tabBoard = findViewById(R.id.tab_board);
         tabReport = findViewById(R.id.tab_report);
@@ -76,6 +88,32 @@ public class MainActivity extends Activity {
         tabBoard.setOnClickListener(v -> selectTab(true));
         tabReport.setOnClickListener(v -> selectTab(false));
         btnRefresh.setOnClickListener(v -> loadData(true));
+
+        // بالای اپ: درصد مالیات x — دستی، ماندگار بین اجراها
+        prefs = getSharedPreferences("irochand", MODE_PRIVATE);
+        taxInput = findViewById(R.id.tax_input);
+        taxInput.setText(String.valueOf(prefs.getInt("tax_percent", 10)));
+        taxInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) { }
+
+            @Override
+            public void afterTextChanged(Editable e) {
+                int x;
+                try {
+                    x = Integer.parseInt(e.toString().trim());
+                } catch (Exception ex) {
+                    return; // وسط تایپ (مثلاً خالی شدن فیلد) نادیده گرفته می‌شود
+                }
+                if (x < 0) x = 0;
+                if (x > 100) x = 100;
+                prefs.edit().putInt("tax_percent", x).apply();
+                applyTaxToPage();
+            }
+        });
 
         if (savedInstanceState != null && webView.restoreState(savedInstanceState) != null) {
             highlight(savedInstanceState.getBoolean("board_tab", true));
@@ -154,11 +192,62 @@ public class MainActivity extends Activity {
         }).start();
     }
 
+    /**
+     * نوشتن نرخ‌ها با مالیات x: زیر هر قیمتِ عددیِ جدول یک خط نارنجی
+     * «با مالیات x٪: …» اضافه می‌شود و ردیف‌های نمونه بلوک هزینه‌ها
+     * با همان x بازنویسی می‌شوند. با تغییر فیلد بالای اپ فوراً اجرا می‌شود.
+     */
+    private void applyTaxToPage() {
+        try {
+            int x = 10;
+            try {
+                x = Integer.parseInt(String.valueOf(taxInput.getText()).trim());
+            } catch (Exception ignored) {
+            }
+            if (x < 0) x = 0;
+            if (x > 100) x = 100;
+            webView.evaluateJavascript(buildTaxJs(x), null);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private String buildTaxJs(int x) {
+        return "(function(x){try{"
+                + "if(!document.getElementById('__tax_style')){var s=document.createElement('style');s.id='__tax_style';"
+                + "s.textContent='.taxline{display:block;font-size:.8em;color:#B26A00;font-weight:700;line-height:1.4;margin-top:1px}';"
+                + "document.head.appendChild(s);}"
+                + "var P='۰۱۲۳۴۵۶۷۸۹';"
+                + "function fa(n){return String(n).replace(/[0-9]/g,function(d){return P.charAt(+d);}).replace(/,/g,'٬');}"
+                + "function pd(t){return t.replace(/[۰-۹]/g,function(d){return String(d.charCodeAt(0)-0x06F0);})"
+                + ".replace(/[٠-٩]/g,function(d){return String(d.charCodeAt(0)-0x0660);});}"
+                + "var cells=document.querySelectorAll('td,div.cell');"
+                + "for(var i=0;i<cells.length;i++){var c=cells[i];"
+                + "if(!c.hasAttribute('data-base')){var raw=(c.textContent||'').trim();"
+                + "if(!/^[۰-۹0-9٬, ]+$/.test(raw))continue;"
+                + "var dg=pd(raw).replace(/[^0-9]/g,'');if(!dg)continue;"
+                + "var n=parseInt(dg,10);if(isNaN(n)||n<10000)continue;"
+                + "c.setAttribute('data-base',String(n));}"
+                + "var base=parseInt(c.getAttribute('data-base'),10);"
+                + "var w=Math.round(base*(100+x)/100);"
+                + "var line=c.querySelector('.taxline');"
+                + "if(!line){line=document.createElement('span');line.className='taxline';c.appendChild(line);}"
+                + "line.textContent='با مالیات '+x+'٪: '+fa(w.toLocaleString('en-US'));}"
+                + "var trs=document.querySelectorAll('tr[data-rid]');"
+                + "for(var k=0;k<trs.length;k++){var rid=trs[k].getAttribute('data-rid');var tds=trs[k].querySelectorAll('td');"
+                + "if(rid==='cost.vat'&&tds[1]){tds[1].textContent=x+'٪ مبلغ فاکتور — قابل تغییر از بالای اپ (روی فاکتور رسمی قطعی)';}"
+                + "else if(rid==='cost.example'&&tds[1]){var tx=Math.round(20000000*x/100);"
+                + "var lo=(20000000+tx+1100000+1500000)/1000000;var hi=(20000000+tx+1100000+1800000)/1000000;"
+                + "tds[1].textContent='مالیات '+x+'٪ از ۲۰٬۰۰۰٬۰۰۰ = '+fa(tx.toLocaleString('en-US'))"
+                + "+' + بارگیری/تخلیه ~۱٬۱۰۰٬۰۰۰ + نیسان ۱٫۵–۱٫۸م ≈ جمع '+lo.toFixed(1)+' تا '+hi.toFixed(1)+' میلیون';}"
+                + "}"
+                + "}catch(e){}})(" + x + ");";
+    }
+
     private static String fetchText(String url) throws Exception {
         HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
         conn.setConnectTimeout(15000);
         conn.setReadTimeout(20000);
-        conn.setRequestProperty("User-Agent", "Irochand/1.1 (Android)");
+        conn.setRequestProperty("User-Agent", "Irochand/1.2 (Android)");
         try {
             int code = conn.getResponseCode();
             if (code != 200) {

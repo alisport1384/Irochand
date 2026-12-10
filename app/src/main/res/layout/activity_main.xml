@@ -31,6 +31,52 @@
             android:textSize="12sp" />
     </LinearLayout>
 
+    <!-- بالای اپ: درصد مالیات x — دستی و قابل تغییر -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:background="#FFF3D6">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="مالیات (x):"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#FF6F00" />
+
+        <EditText
+            android:id="@+id/tax_input"
+            android:layout_width="66dp"
+            android:layout_height="38dp"
+            android:layout_marginStart="6dp"
+            android:gravity="center"
+            android:inputType="number"
+            android:text="10"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#B26A00"
+            android:background="#FFFDE7"
+            android:padding="4dp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="٪ — همه نرخ‌ها با این درصد «با مالیات» نوشته می‌شود"
+            android:textSize="11sp"
+            android:textColor="#8A7B5C"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>
+
     <!-- دکمه‌های تب + به‌روزرسازی آنلاین -->
     <LinearLayout
         android:layout_width="match_parent"

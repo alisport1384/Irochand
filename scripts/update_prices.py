@@ -551,7 +551,9 @@ def render_html(data: dict) -> str:
                 val = cell if cell is not None else "—"
                 tds.append(f"<td{cls}>{val}</td>")
             alt = ' class="alt"' if i % 2 else ""
-            body.append(f"<tr{alt}>{''.join(tds)}</tr>")
+            rid = r.get("id") or ""
+            rid_attr = f' data-rid="{rid}"' if rid else ""
+            body.append(f"<tr{alt}{rid_attr}>{''.join(tds)}</tr>")
         note = f'<div class="blocknote">{b["footer"]}</div>' if b.get("footer") else ""
         wide = ' style="grid-column:1 / -1"' if b.get("wide") else ""
         blocks_html.append(
