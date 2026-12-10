@@ -14,3 +14,7 @@ captures/
 # خروجی‌های محلی
 *.apk
 *.aab
+
+# python
+__pycache__/
+*.pyc
