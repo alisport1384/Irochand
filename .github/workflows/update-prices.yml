@@ -3,7 +3,8 @@ name: Update online prices
 on:
   schedule:
     # هر ۳ ساعت (به وقت UTC) — داده در اپ آنلاین تازه می‌شود
-    - cron: '30 */3 * * *'
+    # دقیقه ۱۷ به‌جای ۳۰: هم شلوغی ابتدای ساعت را دور می‌زند، هم ثبت مجدد scheduler
+    - cron: '17 */3 * * *'
   workflow_dispatch:
 
 permissions:
