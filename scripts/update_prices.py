@@ -36,10 +36,12 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 TZ_IR = timezone(timedelta(hours=3, minutes=30))
 FA_DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789")
 
-# ---------------- تاریخ جلالی ( لنگر: ۱ فروردین ۱۴۰۵ = ۲۰۲۶/۰۳/۲۰ ) ----------------
+# ---------------- تاریخ جلالی ( لنگر: ۱ فروردین ۱۴۰۵ = ۲۰۲۶/۰۳/۲۱ ) ----------------
+# اعتبارسنجی: ۱۴۰۳/۱/۱=2024-03-20، ۱۴۰۴/۱/۱=2025-03-2۱، ۱۴۰۵/۱/۱=2026-03-21،
+# ۱۴۰۵/۹/۱۹=2026-12-10 (منابع novinpars/radman همین را چاپ می‌کنند)
 J_MONTHS = ["فروردین", "Ordibehesht".replace("Ordibehesht", "اردیبهشت"), "خرداد",
             "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"]
-ANCHOR_G = datetime(2026, 3, 20).date()
+ANCHOR_G = datetime(2026, 3, 21).date()
 ANCHOR_J = (1405, 1, 1)
 
 
@@ -48,7 +50,8 @@ def _jleap(y: int) -> bool:
 
 
 def _jmlen(y: int, m: int) -> int:
-    if m <= 3:
+    # ماه‌های ۱ تا ۶ = ۳۱ روز (تیر/مرداد/شهریور ۳۱ روزه‌اند، نه ۳۰!)
+    if m <= 6:
         return 31
     if m <= 11:
         return 30
@@ -579,7 +582,7 @@ def render_html(data: dict) -> str:
 <title>{ftitle}</title>
 <style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-  body {{ font-family: Tahoma, "B Nazanin", sans-serif; background: #efe9dc; color: #111; padding: 12px; font-size: 14px; }}
+  body {{ font-family: Tahoma, "B Nazanin", sans-serif; background: #efe9dc; color: #111; padding: 12px; font-size: 14px; -webkit-text-size-adjust: 100%; }}
   .board {{ max-width: 1440px; margin: 0 auto; background: #fbf8f1; border: 4px solid #111; padding: 12px; }}
   .banner {{ background: #0b3d91; color: #fff; border: 3px solid #111; text-align: center; padding: 12px 8px; margin-bottom: 8px; }}
   .banner h1 {{ font-size: 26px; }}

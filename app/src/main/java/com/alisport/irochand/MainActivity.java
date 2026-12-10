@@ -78,6 +78,11 @@ public class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(true);
         settings.setAllowContentAccess(true);
+        // انعطاف رزولیشن/DPI: viewport درست رعایت شود و متن بورد
+        // مستقل از اندازه فونت سیستم، دقیقاً طبق CSS واکنشگرای خود بورد رندر شود
+        settings.setUseWideViewPort(true);
+        settings.setLoadWithOverviewMode(true);
+        settings.setTextZoom(100);
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {

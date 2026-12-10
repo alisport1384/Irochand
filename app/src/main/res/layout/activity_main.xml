@@ -54,7 +54,8 @@
         <EditText
             android:id="@+id/tax_input"
             android:layout_width="66dp"
-            android:layout_height="38dp"
+            android:layout_height="wrap_content"
+            android:minHeight="38dp"
             android:layout_marginStart="6dp"
             android:gravity="center"
             android:inputType="number"
@@ -90,6 +91,11 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:maxLines="1"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="10sp"
+            android:autoSizeMaxTextSize="14sp"
+            android:autoSizeStepGranularity="1sp"
             android:text="تابلوی قیمت" />
 
         <Button
@@ -97,6 +103,11 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:maxLines="1"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="10sp"
+            android:autoSizeMaxTextSize="14sp"
+            android:autoSizeStepGranularity="1sp"
             android:text="مشهد 🕌" />
 
         <Button
@@ -104,6 +115,11 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:maxLines="1"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="10sp"
+            android:autoSizeMaxTextSize="14sp"
+            android:autoSizeStepGranularity="1sp"
             android:text="گزارش" />
     </LinearLayout>
 
@@ -133,6 +149,8 @@
             android:textColor="#0b3d91"
             android:textSize="12sp"
             android:textStyle="bold"
+            android:maxLines="3"
+            android:ellipsize="end"
             android:gravity="start|center_vertical" />
     </LinearLayout>
 
