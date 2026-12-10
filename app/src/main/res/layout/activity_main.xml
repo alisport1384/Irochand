@@ -31,12 +31,13 @@
             android:textSize="12sp" />
     </LinearLayout>
 
-    <!-- دکمه‌های تب -->
+    <!-- دکمه‌های تب + به‌روزرسازی آنلاین -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="6dp">
+        android:padding="6dp"
+        android:gravity="center_vertical">
 
         <Button
             android:id="@+id/tab_board"
@@ -51,7 +52,24 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="گزارش مراحل کار" />
+
+        <Button
+            android:id="@+id/btn_refresh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🔄 به‌روزرسازی" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/status_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="3dp"
+        android:text="در حال بررسی نسخه جدید…"
+        android:textColor="#0b3d91"
+        android:textSize="12sp"
+        android:textStyle="bold" />
 
     <android.webkit.WebView
         android:id="@+id/webview"

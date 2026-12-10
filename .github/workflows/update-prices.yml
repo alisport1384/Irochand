@@ -1,0 +1,56 @@
+name: Update online prices
+
+on:
+  schedule:
+    # هر ۳ ساعت (به وقت UTC) — داده در اپ آنلاین تازه می‌شود
+    - cron: '30 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    name: Fetch live prices and render board
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch prices and render web/board.html
+        run: python scripts/update_prices.py
+
+      - name: Commit refreshed data
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prices.json web/board.html
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "chore(data): refresh online price board [skip ci]"
+            git push
+            echo "Data refreshed and pushed."
+          fi
+
+      - name: Summary
+        run: |
+          {
+            echo "## 📊 به‌روزرسانی داده آنلاین"
+            echo '```'
+            python - <<'PY'
+          import json
+          d = json.load(open('data/prices.json', encoding='utf-8'))
+          print('generated_at:', d['generated_at'], '|', d['generated_at_iso'])
+          for s in d['sources']:
+              print(f"  {s['key']:10s} {s['status']:7s} rows={s.get('rows','-')}")
+          print('blocks:', len(d['blocks']))
+          PY
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
