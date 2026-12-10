@@ -38,7 +38,12 @@ public class MainActivity extends Activity {
 
     private static final String ONLINE_URL =
             "https://raw.githubusercontent.com/alisport1384/Irochand/main/web/board.html";
+    private static final String ONLINE_URL_MASHHAD =
+            "https://raw.githubusercontent.com/alisport1384/Irochand/main/web/board-mashhad.html";
     private static final String CACHE_FILE = "last_board.html";
+    private static final String CACHE_FILE_MASHHAD = "last_board_mashhad.html";
+    private static final String ASSET_BOARD = "board.html";
+    private static final String ASSET_MASHHAD = "board_mashhad.html";
 
     static {
         try {
@@ -50,12 +55,13 @@ public class MainActivity extends Activity {
 
     private WebView webView;
     private Button tabBoard;
+    private Button tabMashhad;
     private Button tabReport;
     private Button btnRefresh;
     private TextView statusText;
     private EditText taxInput;
     private SharedPreferences prefs;
-    private boolean boardTab = true;
+    private int activeTab = 0; // 0 = تابلوی کشوری، 1 = تابلوی مشهد، 2 = گزارش
     private int fetchSeq = 0;
 
     @Override
@@ -81,12 +87,14 @@ public class MainActivity extends Activity {
         });
 
         tabBoard = findViewById(R.id.tab_board);
+        tabMashhad = findViewById(R.id.tab_mashhad);
         tabReport = findViewById(R.id.tab_report);
         btnRefresh = findViewById(R.id.btn_refresh);
         statusText = findViewById(R.id.status_text);
 
-        tabBoard.setOnClickListener(v -> selectTab(true));
-        tabReport.setOnClickListener(v -> selectTab(false));
+        tabBoard.setOnClickListener(v -> selectTab(0));
+        tabMashhad.setOnClickListener(v -> selectTab(1));
+        tabReport.setOnClickListener(v -> selectTab(2));
         btnRefresh.setOnClickListener(v -> loadData(true));
 
         // بالای اپ: درصد مالیات x — دستی، ماندگار بین اجراها
@@ -116,35 +124,47 @@ public class MainActivity extends Activity {
         });
 
         if (savedInstanceState != null && webView.restoreState(savedInstanceState) != null) {
-            highlight(savedInstanceState.getBoolean("board_tab", true));
+            activeTab = savedInstanceState.getInt("active_tab", 0);
+            highlight(activeTab);
             String gen = savedInstanceState.getString("generated_at");
             if (gen != null) {
                 statusText.setText("نسخه ذخیره‌شده: " + gen);
             }
         } else {
-            selectTab(true);
+            selectTab(0);
         }
     }
 
-    private void selectTab(boolean board) {
-        boardTab = board;
-        highlight(board);
-        if (board) {
-            loadData(false);
-        } else {
+    private void selectTab(int tab) {
+        activeTab = tab;
+        highlight(tab);
+        if (tab == 2) {
             webView.loadUrl("file:///android_asset/report.html");
+        } else {
+            loadData(false);
         }
     }
 
-    private void highlight(boolean board) {
-        tabBoard.setSelected(board);
-        tabReport.setSelected(!board);
-        tabBoard.setAlpha(board ? 1f : 0.6f);
-        tabReport.setAlpha(board ? 0.6f : 1f);
+    private void highlight(int tab) {
+        tabBoard.setSelected(tab == 0);
+        tabMashhad.setSelected(tab == 1);
+        tabReport.setSelected(tab == 2);
+        tabBoard.setAlpha(tab == 0 ? 1f : 0.6f);
+        tabMashhad.setAlpha(tab == 1 ? 1f : 0.6f);
+        tabReport.setAlpha(tab == 2 ? 1f : 0.6f);
     }
 
-    /** دریافت نسخه آنلاین؛ در صورت شکست، کش؛ در صورت نبود کش، نسخه پیش‌فرض. */
+    /** دریافت نسخه آنلاین تب فعال (کشوری یا مشهد)؛ در صورت شکست، کش؛ سپس نسخه پیش‌فرض. */
     private void loadData(final boolean manual) {
+        final int target = activeTab;
+        if (target == 2) {
+            return; // تب گزارش فایل محلی است
+        }
+        final boolean mashhad = target == 1;
+        final String url = mashhad ? ONLINE_URL_MASHHAD : ONLINE_URL;
+        final String cacheName = mashhad ? CACHE_FILE_MASHHAD : CACHE_FILE;
+        final String asset = mashhad ? ASSET_MASHHAD : ASSET_BOARD;
+        final String tag = mashhad ? "مشهد ✓ — " : "";
         final int seq = ++fetchSeq;
         statusText.setText(manual ? "در حال دریافت نسخه جدید…" : "در حال بررسی نسخه جدید…");
         new Thread(() -> {
@@ -152,15 +172,15 @@ public class MainActivity extends Activity {
             String source = null;
 
             try {
-                html = fetchText(ONLINE_URL);
+                html = fetchText(url);
                 source = "online";
-                writeFile(new File(getFilesDir(), CACHE_FILE), html);
+                writeFile(new File(getFilesDir(), cacheName), html);
             } catch (Exception ignored) {
                 html = null;
             }
 
             if (html == null) {
-                File cache = new File(getFilesDir(), CACHE_FILE);
+                File cache = new File(getFilesDir(), cacheName);
                 if (cache.exists()) {
                     html = readFile(cache);
                     source = "cache";
@@ -172,20 +192,20 @@ public class MainActivity extends Activity {
             final String generated = html != null ? extractGeneratedAt(html) : null;
 
             runOnUiThread(() -> {
-                if (seq != fetchSeq || !boardTab) {
+                if (seq != fetchSeq || activeTab != target) {
                     return; // کاربر در این فاصله تب عوض کرده یا درخواست جدیدی آمده
                 }
                 if (page == null) {
-                    webView.loadUrl("file:///android_asset/board.html");
-                    statusText.setText("آفلاین — نسخه پیش‌فرض (بدون دسترسی به شبکه)");
+                    webView.loadUrl("file:///android_asset/" + asset);
+                    statusText.setText(tag + "آفلاین — نسخه پیش‌فرض (بدون دسترسی به شبکه)");
                 } else if ("online".equals(src)) {
                     webView.loadDataWithBaseURL("https://raw.githubusercontent.com/",
                             page, "text/html", "utf-8", null);
-                    statusText.setText("به‌روزرسانی از شبکه ✓ — داده: "
+                    statusText.setText(tag + "به‌روزرسانی از شبکه ✓ — داده: "
                             + (generated != null ? generated : "—"));
                 } else {
                     webView.loadDataWithBaseURL(null, page, "text/html", "utf-8", null);
-                    statusText.setText("آفلاین — آخرین نسخه ذخیره‌شده: "
+                    statusText.setText(tag + "آفلاین — آخرین نسخه ذخیره‌شده: "
                             + (generated != null ? generated : "—"));
                 }
             });
@@ -247,7 +267,7 @@ public class MainActivity extends Activity {
         HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
         conn.setConnectTimeout(15000);
         conn.setReadTimeout(20000);
-        conn.setRequestProperty("User-Agent", "Irochand/1.2 (Android)");
+        conn.setRequestProperty("User-Agent", "Irochand/1.3 (Android)");
         try {
             int code = conn.getResponseCode();
             if (code != 200) {
@@ -297,7 +317,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putBoolean("board_tab", boardTab);
+        outState.putInt("active_tab", activeTab);
         webView.saveState(outState);
         CharSequence st = statusText.getText();
         outState.putString("generated_at", st != null ? st.toString() : null);
@@ -305,7 +325,7 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (boardTab && webView.canGoBack()) {
+        if (activeTab != 2 && webView.canGoBack()) {
             webView.goBack();
         } else {
             super.onBackPressed();

@@ -25,12 +25,15 @@ jobs:
       - name: Fetch prices and render web/board.html
         run: python scripts/update_prices.py
 
+      - name: Fetch Mashhad prices and render web/board-mashhad.html
+        run: python scripts/update_mashhad.py
+
       - name: Commit refreshed data
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/prices.json web/board.html
+          git add data/prices.json web/board.html data/prices_mashhad.json web/board-mashhad.html
           if git diff --cached --quiet; then
             echo "No data changes."
           else
@@ -50,6 +53,17 @@ jobs:
           print('generated_at:', d['generated_at'], '|', d['generated_at_iso'])
           for s in d['sources']:
               print(f"  {s['key']:10s} {s['status']:7s} rows={s.get('rows','-')}")
+          print('blocks:', len(d['blocks']))
+          PY
+            echo '```'
+            echo '### 🕌 تابلوی مشهد'
+            echo '```'
+            python - <<'PY'
+          import json
+          d = json.load(open('data/prices_mashhad.json', encoding='utf-8'))
+          print('generated_at:', d['generated_at'], '|', d['generated_at_iso'])
+          for s in d['sources']:
+              print(f"  {s['key']:12s} {s['status']:7s} rows={s.get('rows','-')}")
           print('blocks:', len(d['blocks']))
           PY
             echo '```'

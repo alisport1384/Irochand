@@ -10,8 +10,8 @@ android {
         applicationId = "com.alisport.irochand"
         minSdk = 26 // Android 8.0 به بالا
         targetSdk = 34
-        versionCode = 3
-        versionName = "1.2.0"
+        versionCode = 4
+        versionName = "1.3.0"
     }
 
     // دو نسخه معماری جداگانه: ARM 32 بیت و ARM 64 بیت

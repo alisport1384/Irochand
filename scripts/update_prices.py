@@ -565,6 +565,10 @@ def render_html(data: dict) -> str:
         for s in data.get("sources", []))
     gen_j = data["generated_at"]
     gen_i = data.get("generated_at_iso", "")
+    btitle = data.get("title", "تابلوی قیمت روز آهن‌آلات — نسخه آنلاین")
+    bsub = data.get("subtitle", "Irochand (آهن‌چند) — داده زنده، دریافت خودکار هر ۳ ساعت")
+    ftitle = data.get("html_title", btitle)
+    fextra = data.get("footer_extra", "")
 
     return f"""<!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -572,7 +576,7 @@ def render_html(data: dict) -> str:
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generated-at" content="{gen_i}">
-<title>تابلوی قیمت روز آهن‌آلات — نسخه آنلاین</title>
+<title>{ftitle}</title>
 <style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   body {{ font-family: Tahoma, "B Nazanin", sans-serif; background: #efe9dc; color: #111; padding: 12px; font-size: 14px; }}
@@ -611,8 +615,8 @@ def render_html(data: dict) -> str:
 <body>
 <div class="board">
   <div class="banner">
-    <h1>تابلوی قیمت روز آهن‌آلات — نسخه آنلاین</h1>
-    <div class="sub">Irochand (آهن‌چند) — داده زنده، دریافت خودکار هر ۳ ساعت</div>
+    <h1>{btitle}</h1>
+    <div class="sub">{bsub}</div>
   </div>
   <div class="datebar">
     آخرین به‌روزرسانی داده: <span class="red">{gen_j}</span> &nbsp;|&nbsp; {gen_i}
@@ -626,6 +630,7 @@ def render_html(data: dict) -> str:
     <b>تذکر:</b> قیمت‌ها از جدول‌های عمومی بازار خوانده می‌شود و جنبه اطلاع‌رسانی دارد؛ قبل از معامله استعلام لحظه‌ای بگیرید.
     مالیات بر ارزش افزوده، حمل و بارگیری جداگانه محاسبه می‌شود. اقلام بدون منبع روزانه (سپری، گلمیخ، وال‌پست، تیرچه، INP) با تاریخ آخرین نرخ ثبت‌شده نمایش داده می‌شوند.
     <br><b>تولید:</b> scripts/update_prices.py — اکشن «Update online prices» (هر ۳ ساعت + دستی).
+    {fextra}
   </div>
 </div>
 <script>

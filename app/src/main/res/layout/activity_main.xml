@@ -93,11 +93,18 @@
             android:text="تابلوی قیمت" />
 
         <Button
+            android:id="@+id/tab_mashhad"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="مشهد 🕌" />
+
+        <Button
             android:id="@+id/tab_report"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="گزارش مراحل کار" />
+            android:text="گزارش" />
     </LinearLayout>
 
     <!-- ردیف به‌روزرسازی + وضعیت (برای دیده شدن کامل نوشته‌ها) -->
