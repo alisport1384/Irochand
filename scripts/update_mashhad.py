@@ -210,7 +210,9 @@ def parse_novinpars(html: str):
 # ---------------- پارس مشهد فولاد توس (قیمت تومان بدون پسوند) ----------------
 def parse_mf(html: str):
     """-> (rows, date_str) ; rows: [{'name','size','price'}]"""
-    dm = re.search(r"آخرین تغییرات\s*(\d{1,2}:\d{2})\s*-\s*(\d{4})/(\d{1,2})/(\d{1,2})", fa(html))
+    # live markup: «آخرین تغییرات </span><span class="date"> ۱۳:۴۸ - ۱۴۰۵/۹/۱۹»
+    dm = re.search(r"آخرین تغییرات.*?(\d{1,2}:\d{2})\s*-\s*(\d{4})/(\d{1,2})/(\d{1,2})",
+                   fa(html), re.S)
     date = None
     if dm:
         date = f"{int(dm.group(4))} {J_MONTHS[int(dm.group(3)) - 1]} {dm.group(2)}"
@@ -232,11 +234,20 @@ def parse_mf(html: str):
                 continue
             name = td[i_name]
             if not name or name in ("مشاهده", "—"):
-                continue
+                # «مشخصات» holds a «مشاهده» link; the real title sits in the next cell
+                if i_name + 1 < len(td) and td[i_name + 1] not in ("مشاهده", "—", ""):
+                    name = td[i_name + 1]
+                else:
+                    continue
             n = num_of(td[i_price])
             if n is not None and not (KG_LO <= n <= KG_HI):
                 n = None
             size = td[i_size] if i_size is not None and i_size < len(td) else ""
+            if size == name and i_size is not None and i_size + 1 < len(td):
+                # header labels are swapped vs content: thickness/factory sits next cell
+                nxt = td[i_size + 1]
+                if nxt not in ("مشاهده", "—", ""):
+                    size = nxt
             out.append({"name": name, "size": size, "price": n})
     return out, date
 
