@@ -439,6 +439,36 @@ def build():
              f"منبع: mashhadfoolad.com (مشهد فولاد توس) — آخرین تغییرات: {date or '—'} — دریافت: {today}.")
         add_source(key, True, len(rows))
 
+    # ---- ۵/۲) fail-soft: منبع ناموفق ← بلوک قبلی حفظ می‌شود (مثل update_prices) ----
+    prev_blocks_map = {b["id"]: b for b in prev.get("blocks", [])}
+    required = {
+        "m_rebar_np": ("np_rebar",), "m_rebar_rad": ("rad_milgerd",),
+        "m_beam": ("rad_tirahan",), "m_corner": ("rad_nabshi",),
+        "m_stud": ("rad_navdani",), "m_sheet_rad": ("rad_varagh",),
+        "m_walpost": ("rad_varagh",), "m_wire": ("np_wire", "np_bed"),
+        "m_profile": ("mf_profile",), "m_sheet_mf": ("mf_sheet",),
+    }
+    failed = {s["key"] for s in sources if s["status"] != "ok"}
+
+    def _stale_note(b):
+        b["footer"] = ((b.get("footer") or "") +
+                       " — آخرین دادهٔ موفق (منبع این بلوک موقتاً در دسترس نبود).")
+        return b
+
+    # بلوک ناقص (یکی از منابعش شکسته، مثل m_wire با np_bed خراب) ← نسخه کامل قبلی
+    for i, b in enumerate(blocks):
+        req = required.get(b["id"])
+        if req and any(k in failed for k in req) and b["id"] in prev_blocks_map:
+            blocks[i] = _stale_note(copy.deepcopy(prev_blocks_map[b["id"]]))
+    # بلوک غایب ← از نسخه قبلی برگردد
+    have = {b["id"] for b in blocks}
+    for bid, req in required.items():
+        if bid not in have and bid in prev_blocks_map and any(k in failed for k in req):
+            blocks.append(_stale_note(copy.deepcopy(prev_blocks_map[bid])))
+    # هیچ منبع قیمتی موفق نشد و نسخه قبلی هم نیست ← خطا تا داده خراب کامیت نشود
+    if not any(b["id"] in required for b in blocks):
+        raise RuntimeError("no price source succeeded and no previous board — refusing to write")
+
     # ---- ۶) بلوک ثابت: هزینه‌ها (کپی از seed) ----
     try:
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "seed.json"),
