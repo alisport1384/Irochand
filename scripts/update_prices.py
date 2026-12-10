@@ -553,9 +553,10 @@ def render_html(data: dict) -> str:
             alt = ' class="alt"' if i % 2 else ""
             body.append(f"<tr{alt}>{''.join(tds)}</tr>")
         note = f'<div class="blocknote">{b["footer"]}</div>' if b.get("footer") else ""
+        wide = ' style="grid-column:1 / -1"' if b.get("wide") else ""
         blocks_html.append(
-            f'<div class="block"><h2>{b["title"]}</h2>'
-            f'<table><tr>{head}</tr>{"".join(body)}</table>{note}</div>')
+            f'<div class="block"{wide}><h2>{b["title"]}</h2>'
+            f'<div class="tw"><table><tr>{head}</tr>{"".join(body)}</table></div>{note}</div>')
 
     sources = " • ".join(
         f'{s["key"]}: {s["status"]}' + (f' ({s.get("error")})' if s.get("error") else "")
@@ -582,16 +583,25 @@ def render_html(data: dict) -> str:
   .grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: start; }}
   @media (max-width: 1080px) {{ .grid {{ grid-template-columns: repeat(2, 1fr); }} }}
   @media (max-width: 700px) {{ .grid {{ grid-template-columns: 1fr; }} }}
-  .block {{ border: 3px solid #111; background: #fff; }}
-  .block > h2 {{ color: #c00000; border-bottom: 3px solid #111; text-align: center; font-size: 18px; padding: 5px 4px; }}
+  .block {{ border: 3px solid #111; background: #fff; min-width: 0; overflow: hidden; }}
+  .block > h2 {{ color: #c00000; border-bottom: 3px solid #111; text-align: center; font-size: 17px; padding: 5px 6px; line-height: 1.6; overflow-wrap: anywhere; }}
+  .tw {{ overflow-x: auto; -webkit-overflow-scrolling: touch; }}
   table {{ width: 100%; border-collapse: collapse; }}
-  th, td {{ border: 1px solid #444; padding: 4px 5px; text-align: center; font-size: 13px; word-break: break-word; }}
-  th {{ background: #e8e2d4; }}
+  th, td {{ border: 1px solid #444; padding: 4px 5px; text-align: center; font-size: 13px;
+            word-break: break-word; overflow-wrap: anywhere; line-height: 1.8; }}
+  th {{ background: #e8e2d4; overflow-wrap: anywhere; }}
   td.today {{ color: #c00000; font-weight: bold; background: #fff6f6; }}
   td.yday {{ color: #111; }}
   td.note {{ font-size: 12px; color: #333; background: #f7f7f2; }}
   tr.alt td {{ background: #fafafa; }}
-  .blocknote {{ font-size: 11.5px; color: #444; background: #f3f0e7; border-top: 1px solid #999; padding: 4px 6px; line-height: 1.7; }}
+  .blocknote {{ font-size: 11.5px; color: #444; background: #f3f0e7; border-top: 1px solid #999; padding: 5px 7px; line-height: 1.9; text-align: justify; overflow-wrap: anywhere; }}
+  @media (max-width: 700px) {{
+    body {{ font-size: 13px; padding: 6px; }}
+    th, td {{ padding: 3px 3px; font-size: 12px; line-height: 1.7; }}
+    .block > h2 {{ font-size: 15px; }}
+    .banner h1 {{ font-size: 19px; }}
+    .datebar {{ font-size: 13px; }}
+  }}
   .footer {{ margin-top: 12px; border: 3px solid #111; background: #fbf8f1; padding: 10px; font-size: 12px; line-height: 2; }}
   .footer b {{ color: #c00000; }}
 </style>
@@ -771,7 +781,7 @@ def main():
 
     # ۵ اقلام static از seed (اگر قبلاً بود از seed تازه‌تر است)
     seed_by_id = {b["id"]: b for b in seed["blocks"]}
-    static_ids = ["sepori", "ghalamikh", "walpost", "tirche"]
+    static_ids = ["sepori", "ghalamikh", "walpost", "tirche", "costs"]
     for sid in static_ids:
         if sid in seed_by_id:
             blocks.append(seed_by_id[sid])
