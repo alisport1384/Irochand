@@ -1,0 +1,140 @@
+name: Build Android APKs (2 architectures)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-arm32:
+    name: arm32 build (armeabi-v7a) - separate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Accept Android SDK licenses
+        run: |
+          set -euo pipefail
+          SDKMGR=$(find "$ANDROID_HOME" -name sdkmanager -type f | head -1)
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+
+      - name: Compile arm32 native library (armeabi-v7a)
+        run: |
+          set -euo pipefail
+          NDK=""
+          if [ -d "$ANDROID_HOME/ndk" ]; then
+            NDK=$(ls -d "$ANDROID_HOME"/ndk/* 2>/dev/null | sort -V | tail -1 || true)
+          fi
+          if [ -z "$NDK" ] || [ ! -d "$NDK" ]; then
+            echo "No preinstalled NDK found - installing ndk;26.1.10909125"
+            SDKMGR=$(find "$ANDROID_HOME" -name sdkmanager -type f | head -1)
+            "$SDKMGR" "ndk;26.1.10909125" > /dev/null
+            NDK="$ANDROID_HOME/ndk/26.1.10909125"
+          fi
+          echo "Using NDK: $NDK"
+          CLANG="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi26-clang"
+          mkdir -p app/src/main/jniLibs/armeabi-v7a
+          "$CLANG" -shared -fPIC -O2 -o app/src/main/jniLibs/armeabi-v7a/libirochand_arch.so jni/irochand_arch.c
+          file app/src/main/jniLibs/armeabi-v7a/libirochand_arch.so
+
+      - name: Build arm32 Release APK (separate build)
+        run: gradle --no-daemon assembleArm32Release
+
+      - name: Show APK info
+        run: |
+          set -euo pipefail
+          APK=$(ls app/build/outputs/apk/arm32/release/*.apk | head -1)
+          echo "APK: $APK"
+          sha256sum "$APK"
+          {
+            echo "## APK نسخه ۳۲ بیتی (armeabi-v7a)"
+            echo '```'
+            unzip -l "$APK" | grep -E "lib/|classes" || true
+            sha256sum "$APK"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload arm32 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Irochand-arm32-APK
+          path: app/build/outputs/apk/arm32/release/*.apk
+          if-no-files-found: error
+
+  build-arm64:
+    name: arm64 build (arm64-v8a) - separate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Accept Android SDK licenses
+        run: |
+          set -euo pipefail
+          SDKMGR=$(find "$ANDROID_HOME" -name sdkmanager -type f | head -1)
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+
+      - name: Compile arm64 native library (arm64-v8a)
+        run: |
+          set -euo pipefail
+          NDK=""
+          if [ -d "$ANDROID_HOME/ndk" ]; then
+            NDK=$(ls -d "$ANDROID_HOME"/ndk/* 2>/dev/null | sort -V | tail -1 || true)
+          fi
+          if [ -z "$NDK" ] || [ ! -d "$NDK" ]; then
+            echo "No preinstalled NDK found - installing ndk;26.1.10909125"
+            SDKMGR=$(find "$ANDROID_HOME" -name sdkmanager -type f | head -1)
+            "$SDKMGR" "ndk;26.1.10909125" > /dev/null
+            NDK="$ANDROID_HOME/ndk/26.1.10909125"
+          fi
+          echo "Using NDK: $NDK"
+          CLANG="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang"
+          mkdir -p app/src/main/jniLibs/arm64-v8a
+          "$CLANG" -shared -fPIC -O2 -o app/src/main/jniLibs/arm64-v8a/libirochand_arch.so jni/irochand_arch.c
+          file app/src/main/jniLibs/arm64-v8a/libirochand_arch.so
+
+      - name: Build arm64 Release APK (separate build)
+        run: gradle --no-daemon assembleArm64Release
+
+      - name: Show APK info
+        run: |
+          set -euo pipefail
+          APK=$(ls app/build/outputs/apk/arm64/release/*.apk | head -1)
+          echo "APK: $APK"
+          sha256sum "$APK"
+          {
+            echo "## APK نسخه ۶۴ بیتی (arm64-v8a)"
+            echo '```'
+            unzip -l "$APK" | grep -E "lib/|classes" || true
+            sha256sum "$APK"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload arm64 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Irochand-arm64-APK
+          path: app/build/outputs/apk/arm64/release/*.apk
+          if-no-files-found: error

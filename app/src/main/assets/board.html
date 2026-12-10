@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تابلوی قیمت روز آهن‌آلات — ۱۹ آذر ۱۴۰۵</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Tahoma, "B Nazanin", "Iranian Sans", sans-serif;
+    background: #efe9dc;
+    color: #111;
+    padding: 14px;
+    font-size: 14px;
+  }
+  .board {
+    max-width: 1440px;
+    margin: 0 auto;
+    background: #fbf8f1;
+    border: 4px solid #111;
+    padding: 12px;
+  }
+  /* ===== بنر بالای تابلو ===== */
+  .banner {
+    background: #0b3d91;
+    color: #fff;
+    border: 3px solid #111;
+    text-align: center;
+    padding: 12px 8px;
+    margin-bottom: 8px;
+  }
+  .banner h1 { font-size: 30px; letter-spacing: 1px; }
+  .banner .sub { font-size: 15px; margin-top: 4px; color: #ffd34d; font-weight: bold; }
+  .banner .contact { font-size: 16px; margin-top: 6px; direction: rtl; }
+  .banner .addr { font-size: 13px; margin-top: 2px; color: #cfe0ff; }
+  .datebar {
+    border: 3px solid #111;
+    background: #111;
+    color: #fff;
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 5px;
+    margin-bottom: 10px;
+  }
+  .datebar .red { color: #ff5252; }
+  /* ===== شبکه بلوک‌ها ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 700px)  { .grid { grid-template-columns: 1fr; } }
+  .block {
+    border: 3px solid #111;
+    background: #fff;
+  }
+  .block > h2 {
+    background: #fff;
+    color: #c00000;
+    border-bottom: 3px solid #111;
+    text-align: center;
+    font-size: 21px;
+    padding: 5px 4px;
+    letter-spacing: 1px;
+  }
+  .block > h2 .unit { font-size: 12px; color: #111; font-weight: normal; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td {
+    border: 1px solid #444;
+    padding: 4px 5px;
+    text-align: center;
+    font-size: 13.5px;
+  }
+  th { background: #e8e2d4; font-weight: bold; }
+  td.size { background: #f4f1e8; font-weight: bold; }
+  td.today { color: #c00000; font-weight: bold; background: #fff6f6; }
+  td.yday  { color: #111; }
+  td.note  { font-size: 12px; color: #333; background: #f7f7f2; }
+  td.est   { color: #c00000; font-weight: bold; background: #fffdf0; }
+  tr.alt td { background: #fafafa; }
+  tr.alt td.size { background: #efece2; }
+  .blocknote {
+    font-size: 11.5px;
+    color: #444;
+    background: #f3f0e7;
+    border-top: 1px solid #999;
+    padding: 4px 6px;
+    line-height: 1.7;
+  }
+  /* جعبه «سایر سایزها» مثل تابلوی اصلی */
+  .otherbox {
+    border: 3px solid #111;
+    background: #dceaf7;
+    text-align: center;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 12px 6px;
+    color: #0b3d91;
+    line-height: 2;
+  }
+  .otherbox small { display: block; font-weight: normal; font-size: 12px; color: #333; }
+  /* پاورقی */
+  .footer {
+    margin-top: 12px;
+    border: 3px solid #111;
+    background: #fbf8f1;
+    padding: 10px;
+    font-size: 12.5px;
+    line-height: 2;
+  }
+  .footer b { color: #c00000; }
+  .footer .legend { background: #fff; border: 1px dashed #999; padding: 6px; margin-top: 6px; }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 11px; }
+    .board { border-width: 2px; max-width: none; }
+    .block { break-inside: avoid; }
+    .banner h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <!-- بنر بنگاه (نام/تلفن/آدرس را جایگزین کنید) -->
+  <div class="banner">
+    <h1>بنگاه [نام بنگاه شما]</h1>
+    <div class="sub">لیست قیمت روز آهن‌آلات — خرده‌فروشی</div>
+    <div class="contact">تلفن: ۰۹۱۲-۰۰۰-۰۰۰۰ &nbsp;|&nbsp; ۰۲۱-۰۰۰۰۰۰۰۰ &nbsp;|&nbsp; سفارش و استعلام لحظه‌ای</div>
+    <div class="addr">آدرس: تهران — [آدرس بنگاه شما]</div>
+  </div>
+
+  <div class="datebar">
+    تاریخ تابلو: <span class="red">پنج‌شنبه ۱۹ آذر ۱۴۰۵</span>
+    &nbsp;—&nbsp; تمامی قیمت‌ها به «تومان» مگر خلاف آن ذکر شود &nbsp;—&nbsp; تغییرات امروز با رنگ قرمز
+  </div>
+
+  <div class="grid">
+
+    <!-- ۱) میلگرد -->
+    <div class="block">
+      <h2>میلگرد آجدار و ساده <span class="unit">(تومان / هر کیلوگرم)</span></h2>
+      <table>
+        <tr><th style="width:22%">سایز</th><th>وزن شاخه (کیلو)</th><th>امروز</th><th>دیروز</th></tr>
+        <tr><td class="size">۶٫۵ کلاف</td><td>۴٫۵</td><td class="today">۱۲۵٬۰۰۰</td><td class="yday">۱۲۵٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۸</td><td>۶</td><td class="today">۱۲۴٬۰۰۰</td><td class="yday">۱۲۴٬۰۰۰</td></tr>
+        <tr><td class="size">۱۰</td><td>۷٫۵</td><td class="today">۱۲۳٬۰۰۰</td><td class="yday">۱۲۳٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۱۲</td><td>۱۱</td><td class="today">۱۲۳٬۰۰۰</td><td class="yday">۱۲۳٬۰۰۰</td></tr>
+        <tr><td class="size">۱۴</td><td>۱۵</td><td class="today">۱۲۲٬۰۰۰</td><td class="yday">۱۲۲٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۱۶</td><td>۱۹</td><td class="today">۱۲۲٬۰۰۰</td><td class="yday">۱۲۲٬۰۰۰</td></tr>
+        <tr><td class="size">۱۸</td><td>۲۵</td><td class="today">۱۲۲٬۰۰۰</td><td class="yday">۱۲۲٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۲۰</td><td>۳۰</td><td class="today">۱۲۲٬۰۰۰</td><td class="yday">۱۲۲٬۰۰۰</td></tr>
+        <tr><td class="size">۲۲</td><td>۳۶</td><td class="today">۱۲۲٬۰۰۰</td><td class="yday">۱۲۲٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۲۵</td><td>۴۷</td><td class="today">۱۲۲٬۰۰۰</td><td class="yday">۱۲۲٬۰۰۰</td></tr>
+        <tr><td class="size">۲۸</td><td>۵۶</td><td class="today">۱۲۲٬۰۰۰</td><td class="yday">۱۲۲٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۳۲</td><td>۷۵</td><td class="today">۱۲۳٬۰۰۰</td><td class="yday">۱۲۳٬۰۰۰</td></tr>
+      </table>
+      <div class="blocknote">
+        نرخ کارخانه‌ها در ۱۹ آذر (صداوسیما، تومان/کیلو): ذوب‌آهن A۳ سایز ۱۲: ۱۲۶٬۹۱۰ — نوردگرم سمنان ۸: ۱۱۹٬۰۹۰ — ظفربناب A۲ ۱۲: ۱۱۸٬۲۷۰ — کاشان A۳ ۱۸: ۱۲۰٬۰۰۰ — آریان A۳ ۱۸: ۱۱۵٬۹۱۰ — بافق‌یزد ۱۶: ۱۱۲٬۹۱۰ — کاوه تیکمه‌داش ۱۰: ۱۱۲٬۹۱۰ — قائم‌رازی ۱۲: ۱۱۲٬۲۷۰ — آناهیتا ۱۴: ۱۱۰٬۹۱۰ — نیشابور ۱۶: ۱۰۹٬۰۹۰.
+        بازار امروز بدون تغییر (تجارت‌نیوز ۱۹ آذر).
+      </div>
+    </div>
+
+    <!-- ۲) تیرآهن IPE ذوب — شاخه -->
+    <div class="block">
+      <h2>تیرآهن IPE — ذوب‌آهن <span class="unit">(تومان / هر شاخه ۱۲ متری)</span></h2>
+      <table>
+        <tr><th style="width:20%">سایز</th><th>وزن شاخه (کیلو)</th><th>امروز</th><th>دیروز</th></tr>
+        <tr><td class="size">۱۲</td><td>۱۲۲</td><td class="today">۲۵٬۰۰۰٬۰۰۰</td><td class="yday">۲۵٬۰۰۰٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۱۴</td><td>۱۵۵</td><td class="today">۲۲٬۰۰۰٬۰۰۰</td><td class="yday">۲۲٬۰۰۰٬۰۰۰</td></tr>
+        <tr><td class="size">۱۶</td><td>۱۹۵</td><td class="today">۲۶٬۸۰۰٬۰۰۰</td><td class="yday">۲۶٬۸۰۰٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۱۸</td><td>۲۲۵</td><td class="today">۳۳٬۶۰۰٬۰۰۰</td><td class="yday">۳۳٬۶۰۰٬۰۰۰</td></tr>
+        <tr><td class="size">۲۰</td><td>۲۷۶</td><td class="today">۵۳٬۰۰۰٬۰۰۰</td><td class="yday">۵۳٬۰۰۰٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۲۲</td><td>۳۱۵</td><td class="today">۵۴٬۰۰۰٬۰۰۰</td><td class="yday">۵۴٬۰۰۰٬۰۰۰</td></tr>
+        <tr><td class="size">۲۴</td><td>۳۶۹</td><td class="today">۶۰٬۰۰۰٬۰۰۰</td><td class="yday">۶۰٬۰۰۰٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۲۷</td><td>۴۳۴</td><td class="today">۷۱٬۰۰۰٬۰۰۰</td><td class="yday">۷۱٬۰۰۰٬۰۰۰</td></tr>
+        <tr><td class="size">۳۰ †</td><td>≈۵۱۰</td><td class="est">۸۲٬۷۲۷٬۲۷۰</td><td class="yday">—</td></tr>
+      </table>
+      <div class="blocknote">
+        قیمت بازار هر کیلو ذوب‌آهن (۱۹ آذر): سایز ۱۶ و ۱۸ هر کدام <b>۱۲۵٬۴۵۰</b> تومان (صداوسیما/تجارت‌نیوز).
+        † سایز ۳۰: نرخ ثبت‌شده ۱۰ آذر (آهن پخش).
+      </div>
+    </div>
+
+    <!-- ۳) تیرآهن IPE سایر کارخانه‌ها + INP -->
+    <div class="block">
+      <h2>تیرآهن IPE سایر کارخانه‌ها + INP <span class="unit">(تومان / هر کیلوگرم — ۱۹ آذر)</span></h2>
+      <table>
+        <tr><th>کارخانه / نوع</th><th style="width:14%">سایز</th><th>امروز</th><th>دیروز</th></tr>
+        <tr><td class="size">ذوب‌آهن IPE</td><td>۱۶</td><td class="today">۱۲۵٬۴۵۰</td><td class="yday">۱۲۵٬۴۵۰</td></tr>
+        <tr class="alt"><td class="size">ذوب‌آهن IPE</td><td>۱۸</td><td class="today">۱۲۵٬۴۵۰</td><td class="yday">۱۲۵٬۴۵۰</td></tr>
+        <tr><td class="size">شاهین بناب</td><td>۱۴</td><td class="today">۱۱۹٬۰۹۰</td><td class="yday">۱۱۹٬۰۹۰</td></tr>
+        <tr class="alt"><td class="size">فایکو</td><td>۱۴</td><td class="today">۱۱۸٬۶۳۶</td><td class="yday">۱۱۸٬۶۳۶</td></tr>
+        <tr><td class="size">فایکو</td><td>۱۸</td><td class="today">۱۱۹٬۵۴۵</td><td class="yday">۱۱۹٬۵۴۵</td></tr>
+        <tr class="alt"><td class="size">یزد</td><td>۱۶</td><td class="today">۱۱۸٬۱۸۱</td><td class="yday">۱۱۹٬۱۸۱</td></tr>
+        <tr><td class="size">کرمانشاه</td><td>۱۶</td><td class="today">۱۱۶٬۳۶۳</td><td class="yday">۱۱۶٬۳۶۳</td></tr>
+        <tr class="alt"><td class="size">اشتهارد</td><td>۱۴</td><td class="today">۱۱۵٬۰۰۰</td><td class="yday">۱۱۵٬۹۰۹</td></tr>
+        <tr><td class="size">ظفر بناب</td><td>۱۴</td><td class="today">۱۱۴٬۱۸۱</td><td class="yday">۱۱۳٬۱۸۱</td></tr>
+        <tr class="alt"><td class="size">نرمال INP</td><td>۱۶</td><td class="today">۱۲۱٬۸۱۸</td><td class="yday">۱۲۱٬۸۱۸</td></tr>
+        <tr><td class="size">نرمال INP</td><td>۱۸</td><td class="today">۱۱۸٬۱۸۱</td><td class="yday">۱۱۸٬۱۸۱</td></tr>
+      </table>
+      <div class="blocknote">
+        تغییرات امروز: یزد ۱۶: −۱٬۰۰۰ | اشتهارد ۱۴: −۹۰۹ | ظفر بناب ۱۴: +۱٬۰۰۰ (صداوسیما ۱۹ آذر).
+        تیرآهن لانه‌زنبوری و سایر سایزهای IPE: <b>استعلام</b>.
+      </div>
+    </div>
+
+    <!-- ۴) تیرآهن هاش IPB -->
+    <div class="block">
+      <h2>تیرآهن هاش / بال‌پهن IPB <span class="unit">(تومان / هر کیلوگرم)</span></h2>
+      <table>
+        <tr><th>استاندارد</th><th style="width:16%">سایز</th><th>امروز</th><th>دیروز</th></tr>
+        <tr><td class="size">HEB ذوب</td><td>۱۰ †</td><td class="est">۲۵۴٬۴۴۵</td><td class="yday">—</td></tr>
+        <tr class="alt"><td class="size">HEB ذوب</td><td>۱۴</td><td class="today">۲۹۰٬۰۰۰</td><td class="yday">۲۹۰٬۰۰۰</td></tr>
+        <tr><td class="size">HEA ذوب</td><td>۲۰</td><td class="today">۳۰۰٬۰۰۰</td><td class="yday">۳۰۰٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">HEB ذوب</td><td>۲۶</td><td class="today">۳۶۰٬۰۰۰</td><td class="yday">۳۶۰٬۰۰۰</td></tr>
+        <tr><td class="size">HEB ذوب</td><td>۲۸</td><td class="today">۳۶۰٬۰۰۰</td><td class="yday">۳۶۰٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">HEB ذوب</td><td>۳۰</td><td class="today">۲۸۵٬۰۰۰</td><td class="yday">۲۸۵٬۰۰۰</td></tr>
+      </table>
+      <div class="blocknote">
+        بازه کلی بازار هاش در منابع ۲۱ آبان تا ۱۴ آذر: <b>۱۹۰٬۰۰۰ تا ۳۶۰٬۰۰۰ تومان/کیلو</b> (بالاتر از IPE به دلیل عرضه محدود IPB ذوب).
+        † سایز ۱۰: آهن صد، ۱۶ آذر. سایر سایزها (۱۶، ۱۸، ۲۲، ۲۴): استعلام.
+      </div>
+    </div>
+
+    <!-- ۵) ورق سیاه -->
+    <div class="block">
+      <h2>ورق سیاه (نورد گرم) <span class="unit">(تومان / هر کیلوگرم)</span></h2>
+      <table>
+        <tr><th style="width:24%">ضخامت (میل)</th><th>کارخانه</th><th>امروز</th><th>دیروز</th></tr>
+        <tr><td class="size">۲ (رول)</td><td class="note">مبارکه</td><td class="today">۱۹۵٬۰۰۰</td><td class="yday">۱۹۵٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۳</td><td class="note">مبارکه</td><td class="today">۱۷۸٬۰۰۰</td><td class="yday">۱۷۸٬۰۰۰</td></tr>
+        <tr><td class="size">۴</td><td class="note">مبارکه</td><td class="today">۱۷۸٬۰۰۰</td><td class="yday">۱۷۸٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۵</td><td class="note">مبارکه</td><td class="today">۱۷۲٬۰۰۰</td><td class="yday">۱۷۲٬۰۰۰</td></tr>
+        <tr><td class="size">۶</td><td class="note">مبارکه</td><td class="today">۱۸۱٬۰۰۰</td><td class="yday">۱۸۱٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۸</td><td class="note">مبارکه</td><td class="today">۱۸۲٬۰۰۰</td><td class="yday">۱۸۲٬۰۰۰</td></tr>
+        <tr><td class="size">۱۰</td><td class="note">مبارکه</td><td class="today">۱۸۰٬۰۰۰</td><td class="yday">۱۸۰٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۱۲</td><td class="note">مبارکه</td><td class="today">۱۷۵٬۰۰۰</td><td class="yday">۱۷۵٬۰۰۰</td></tr>
+        <tr><td class="size">۱۵</td><td class="note">مبارکه</td><td class="today">۱۷۶٬۰۰۰</td><td class="yday">۱۷۶٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۲۰ / ۲۵ / ۳۰</td><td class="note">اکسین</td><td class="today">۱۵۵٬۰۰۰</td><td class="yday">۱۵۵٬۰۰۰</td></tr>
+      </table>
+      <div class="blocknote">منبع: دنیای معدن، ۱۸ آذر (تغییر ۰٪). قیمت برش‌خورده بنگاه تهران تا ~۵٬۰۰۰–۸٬۰۰۰ بالاتر است.</div>
+    </div>
+
+    <!-- ۶) ورق روغنی -->
+    <div class="block">
+      <h2>ورق روغنی (نورد سرد) <span class="unit">(تومان / هر کیلوگرم)</span></h2>
+      <table>
+        <tr><th style="width:26%">ضخامت (میل)</th><th>برند</th><th>امروز †</th><th>دیروز</th></tr>
+        <tr><td class="size">۰٫۵</td><td class="note">مبارکه</td><td class="est">۲۱۳٬۰۰۰</td><td class="yday">—</td></tr>
+        <tr class="alt"><td class="size">۰٫۶</td><td class="note">مبارکه</td><td class="est">۲۱۴٬۰۰۰</td><td class="yday">—</td></tr>
+        <tr><td class="size">۰٫۷</td><td class="note">مبارکه</td><td class="est">۲۰۹٬۰۰۰</td><td class="yday">—</td></tr>
+        <tr class="alt"><td class="size">۰٫۸</td><td class="note">مبارکه</td><td class="est">۲۰۹٬۰۰۰</td><td class="yday">—</td></tr>
+        <tr><td class="size">۰٫۹</td><td class="note">مبارکه</td><td class="est">۲۱۱٬۰۰۰</td><td class="yday">—</td></tr>
+        <tr class="alt"><td class="size">۱</td><td class="note">هفت‌الماس</td><td class="est">۲۰۴٬۳۶۰</td><td class="yday">—</td></tr>
+        <tr><td class="size">۲</td><td class="note">مبارکه ST12</td><td class="est">۲۰۹٬۳۱۲</td><td class="yday">—</td></tr>
+        <tr class="alt"><td class="size">سایر سایزها</td><td class="note">—</td><td class="note">استعلام</td><td class="yday">—</td></tr>
+      </table>
+      <div class="blocknote">
+        † نرخ‌های ثبت‌شده: ۰٫۵ تا ۰٫۹ از مرکزآهن (۷ آذر)، سایز ۱ از آهن آنلاین (۱۰ آبان)، سایز ۲ از امروز آهن (۲۸ آبان).
+        بازه کلی بازار: ~۲۰۴٬۰۰۰ تا ۲۳۰٬۰۰۰.
+      </div>
+    </div>
+
+    <!-- ۷) ورق گالوانیزه / عرشه / رنگی -->
+    <div class="block">
+      <h2>ورق گالوانیزه — عرشه — رنگی <span class="unit">(تومان / هر کیلوگرم)</span></h2>
+      <table>
+        <tr><th style="width:34%">محصول</th><th>امروز</th><th>دیروز</th></tr>
+        <tr><td class="size">گالوانیزه ۰٫۴</td><td class="today">۳۱۵٬۰۰۰</td><td class="yday">۳۱۵٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">گالوانیزه ۰٫۵</td><td class="today">۲۷۴٬۰۰۰</td><td class="yday">۲۷۴٬۰۰۰</td></tr>
+        <tr><td class="size">گالوانیزه ۰٫۶</td><td class="today">۲۶۳٬۰۰۰</td><td class="yday">۲۶۳٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">گالوانیزه ۰٫۷</td><td class="today">۲۵۱٬۰۰۰</td><td class="yday">۲۵۱٬۰۰۰</td></tr>
+        <tr><td class="size">گالوانیزه ۰٫۸ تا ۱٫۵</td><td class="today">۲۴۸٬۰۰۰</td><td class="yday">۲۴۸٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">گالوانیزه ۲</td><td class="today">۲۴۹٬۰۰۰</td><td class="yday">۲۴۹٬۰۰۰</td></tr>
+        <tr><td class="size">گالوانیزه ۰٫۳ کاشان</td><td class="today">۴۲۹٬۰۰۰</td><td class="yday">۴۲۹٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">عرشه فولادی ۰٫۸ تا ۱٫۲۵ †</td><td class="est">۲۳۱٬۸۰۰ – ۲۳۴٬۰۰۰</td><td class="yday">—</td></tr>
+        <tr><td class="size">کرکره/رنگی تاراز ۰٫۵ †</td><td class="est">۲۵۸٬۴۰۰</td><td class="yday">—</td></tr>
+      </table>
+      <div class="blocknote">
+        گالوانیزه: دنیای معدن ۱۸ آذر (تغییر ۰٪) + آهن پرایس ۱۹ آذر. † عرشه: همراه‌فلز ۱۱ آذر — رنگی: آهن صد ۱۶ آذر.
+      </div>
+    </div>
+
+    <!-- ۸) لچکی -->
+    <div class="block">
+      <h2>لچکی (ورق اتصال ST37/ST52) <span class="unit">(تومان / هر کیلوگرم)</span></h2>
+      <table>
+        <tr><th style="width:24%">ضخامت (میل)</th><th>ورق پایه (۱۸ آذر)</th><th>لچکی برش‌خورده †</th></tr>
+        <tr><td class="size">۶</td><td class="yday">۱۸۱٬۰۰۰</td><td class="est">≈۲۰۸٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۸</td><td class="yday">۱۸۲٬۰۰۰</td><td class="est">≈۲۰۹٬۰۰۰</td></tr>
+        <tr><td class="size">۱۰</td><td class="yday">۱۸۰٬۰۰۰</td><td class="est">≈۲۰۷٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۱۲</td><td class="yday">۱۷۵٬۰۰۰</td><td class="est">≈۲۰۱٬۰۰۰</td></tr>
+        <tr><td class="size">۱۵</td><td class="yday">۱۷۶٬۰۰۰</td><td class="est">≈۲۰۲٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">سایر ابعاد</td><td class="note">—</td><td class="note">استعلام (برش + پانچ)</td></tr>
+      </table>
+      <div class="blocknote">
+        فرمول بازار: قیمت لچکی = نرخ روز ورق سیاه ST37 + اجرت برش و پانچ (حدود ۱۰ تا ۱۵ درصد).
+        ستون سوم <b>تخمین</b> بر همین اساس است؛ قیمت قطعات سوراخ‌دار سفارشی استعلامی است.
+      </div>
+    </div>
+
+    <!-- ۹) نبشی -->
+    <div class="block">
+      <h2>نبشی <span class="unit">(تومان / هر کیلوگرم)</span></h2>
+      <table>
+        <tr><th style="width:22%">سایز</th><th>وزن شاخه ۶ متری</th><th>امروز</th><th>دیروز</th></tr>
+        <tr><td class="size">۳</td><td>۹</td><td class="today">۱۳۴٬۰۰۰</td><td class="yday">۱۳۴٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۴</td><td>۱۵</td><td class="today">۱۳۴٬۰۰۰</td><td class="yday">۱۳۴٬۰۰۰</td></tr>
+        <tr><td class="size">۵</td><td>۲۲</td><td class="today">۱۳۴٬۰۰۰</td><td class="yday">۱۳۴٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۶</td><td>۳۲</td><td class="today">۱۳۴٬۰۰۰</td><td class="yday">۱۳۴٬۰۰۰</td></tr>
+        <tr><td class="size">۸</td><td>۵۸</td><td class="today">۱۳۴٬۰۰۰</td><td class="yday">۱۳۴٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۱۰</td><td>۹۰</td><td class="today">۱۳۴٬۰۰۰</td><td class="yday">۱۳۴٬۰۰۰</td></tr>
+        <tr><td class="size">۱۲</td><td>۱۳۰</td><td class="today">۱۳۴٬۰۰۰</td><td class="yday">۱۳۴٬۰۰۰</td></tr>
+      </table>
+      <div class="blocknote">منبع: دنیای معدن ۱۸ آذر (تغییر ۰٪). بازه سایر بنگاه‌ها در ۱۹ آذر: ۱۲۵٬۵۰۰ تا ۱۳۴٬۰۰۰. نبشی ناب‌تبریز/سایر برندها: استعلام.</div>
+    </div>
+
+    <!-- ۱۰) ناودانی -->
+    <div class="block">
+      <h2>ناودانی <span class="unit">(تومان / هر کیلوگرم)</span></h2>
+      <table>
+        <tr><th style="width:22%">سایز</th><th>وزن شاخه</th><th>امروز</th><th>دیروز</th></tr>
+        <tr><td class="size">۶٫۵</td><td>۴۲ (۶ م)</td><td class="today">۱۳۴٬۰۰۰</td><td class="yday">۱۳۴٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۸</td><td>۴۴ (۶ م)</td><td class="today">۱۳۴٬۰۰۰</td><td class="yday">۱۳۴٬۰۰۰</td></tr>
+        <tr><td class="size">۱۰</td><td>۵۲ (۶ م)</td><td class="today">۱۳۴٬۰۰۰</td><td class="yday">۱۳۴٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۱۲</td><td>۶۴ (۶ م)</td><td class="today">۱۳۴٬۰۰۰</td><td class="yday">۱۳۴٬۰۰۰</td></tr>
+        <tr><td class="size">۱۴</td><td>۱۵۵ (۱۲ م)</td><td class="today">۱۳۴٬۰۰۰</td><td class="yday">۱۳۴٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۱۶ / ۱۸ / ۲۰</td><td>۱۷۰ / ۲۱۵ / ۲۳۰</td><td class="note">استعلام</td><td class="yday">—</td></tr>
+      </table>
+      <div class="blocknote">منبع: دنیای معدن ۱۸ آذر (تغییر ۰٪). ناودانی شکفته/نورد تهران ارزان‌تر (~۱۱۰٬۰۰۰، آهن صد ۱۶ آذر).</div>
+    </div>
+
+    <!-- ۱۱) پروفیل قوطی -->
+    <div class="block">
+      <h2>پروفیل (قوطی مربع/مستطیل) <span class="unit">(تومان / هر کیلوگرم)</span></h2>
+      <table>
+        <tr><th style="width:30%">سایز (میلی‌متر)</th><th>وزن شاخه ۶ متری</th><th>امروز</th><th>دیروز</th></tr>
+        <tr><td class="size">۱۰ × ۲۰</td><td>۴٫۵</td><td class="today">۱۹۳٬۰۰۰</td><td class="yday">۱۹۳٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۱۰ × ۲۵</td><td>۵٫۵</td><td class="today">۱۹۳٬۰۰۰</td><td class="yday">۱۹۳٬۰۰۰</td></tr>
+        <tr><td class="size">۱۰ × ۳۰</td><td>۶٫۵</td><td class="today">۱۹۳٬۰۰۰</td><td class="yday">۱۹۳٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۲۰ × ۲۰</td><td>۷</td><td class="today">۱۹۳٬۰۰۰</td><td class="yday">۱۹۳٬۰۰۰</td></tr>
+        <tr><td class="size">۲۰ × ۳۰</td><td>۹٫۵</td><td class="today">۱۹۳٬۰۰۰</td><td class="yday">۱۹۳٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۲۵ × ۲۵</td><td>۹</td><td class="today">۱۹۳٬۰۰۰</td><td class="yday">۱۹۳٬۰۰۰</td></tr>
+        <tr><td class="size">۴۰ × ۴۰</td><td>۱۵</td><td class="today">۱۹۳٬۰۰۰</td><td class="yday">۱۹۳٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۴۰ × ۶۰</td><td>۱۹</td><td class="today">۱۹۳٬۰۰۰</td><td class="yday">۱۹۳٬۰۰۰</td></tr>
+        <tr><td class="size">۵۰ × ۳۰ / ۶۰ × ۳۰</td><td>۱۶ / ۱۷</td><td class="today">۱۹۳٬۰۰۰</td><td class="yday">۱۹۳٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۴۰ × ۸۰ / ۴۰ × ۱۰۰</td><td>۲۳ / ۲۸</td><td class="today">۱۹۳٬۰۰۰</td><td class="yday">۱۹۳٬۰۰۰</td></tr>
+        <tr><td class="size">۷۰ × ۷۰</td><td>۲۷</td><td class="today">۱۹۳٬۰۰۰</td><td class="yday">۱۹۳٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">پروفیل ۵۰۷–۵۰۸–۵۰۹</td><td>۲٫۴۴/متر</td><td class="today">۱۹۳٬۰۰۰</td><td class="yday">۱۹۳٬۰۰۰</td></tr>
+      </table>
+      <div class="blocknote">منبع: دنیای معدن ۱۸ آذر (تغییر ۰٪). برندهای ارزان‌تر (مثل آتی فولاد): ~۱۷۹٬۰۰۰ (آهن صد، ۱۶ آذر).</div>
+    </div>
+
+    <!-- ۱۲) سپری -->
+    <div class="block">
+      <h2>سپری (پروفیل T) <span class="unit">(تومان / هر کیلوگرم)</span></h2>
+      <table>
+        <tr><th style="width:22%">سایز</th><th>وزن شاخه ۶ متری</th><th>امروز †</th><th>دیروز</th></tr>
+        <tr><td class="size">۳</td><td>۱۰٫۵</td><td class="est">≈۱۰۸٬۰۰۰</td><td class="yday">—</td></tr>
+        <tr class="alt"><td class="size">۴</td><td>۱۸</td><td class="est">≈۱۱۰٬۰۰۰</td><td class="yday">—</td></tr>
+        <tr><td class="size">۵</td><td>۲۶</td><td class="est">≈۱۳۵٬۰۰۰</td><td class="yday">—</td></tr>
+        <tr class="alt"><td class="size">۶</td><td>۳۷٫۵</td><td class="est">≈۱۳۵٬۰۰۰</td><td class="yday">—</td></tr>
+        <tr><td class="size">سپری ۵۰۷ (درب‌وپنجره)</td><td>—</td><td class="est">۱۷۲٬۷۰۰ – ۱۷۴٬۵۰۰</td><td class="yday">—</td></tr>
+      </table>
+      <div class="blocknote">
+        آخرین نرخ ثبت‌شده سپری ۳ تا ۶: <b>۹۸٬۱۱۰ – ۱۲۲٬۷۲۷</b> (آسرون، ۱۴ مهر) و ۹۷٬۹۰۰ – ۹۸٬۶۰۰ (۵ مهر).
+        ارقام † تخمینی با افزودن ~۱۰ درصد رشد بازار تا ۱۹ آذر است. سپری ۵۰۷: آهن صد، ۱۳ آذر (قطعی).
+        نکته: قیمت‌های ۳۷٬۵۵۰ تومانی برخی سایت‌ها کهنه و غیرمعتبر است.
+      </div>
+    </div>
+
+    <!-- ۱۳) گلمیخ -->
+    <div class="block">
+      <h2>گلمیخ عرشه فولادی <span class="unit">(تومان / هر عدد)</span></h2>
+      <table>
+        <tr><th style="width:30%">سایز (طول × قطر)</th><th>قیمت †</th><th>تاریخ</th></tr>
+        <tr><td class="size">۶۵ × ۱۶</td><td class="est">۳۱٬۵۸۲</td><td class="note">مهر</td></tr>
+        <tr class="alt"><td class="size">۵۵ × ۱۹</td><td class="est">۶۵٬۹۱۰</td><td class="note">۱۴ مهر</td></tr>
+        <tr><td class="size">۷۵ × ۱۹</td><td class="est">۵۹٬۳۰۰</td><td class="note">۱۸ مهر</td></tr>
+        <tr class="alt"><td class="size">۱۰۰ × ۱۹</td><td class="est">۶۴٬۲۷۰ – ۶۹٬۸۵۰</td><td class="note">شهریور–مهر</td></tr>
+        <tr><td class="size">۱۱۵ × ۱۹</td><td class="est">۶۹٬۸۲۰ – ۷۲٬۶۰۰</td><td class="note">شهریور–مهر</td></tr>
+        <tr class="alt"><td class="size">۱۵۰ × ۱۹</td><td class="est">۷۴٬۳۹۳ – ۸۴٬۸۰۰</td><td class="note">مهر</td></tr>
+        <tr><td class="size">۱۷۰ × ۱۹</td><td class="est">۷۹٬۸۳۲ – ۹۳٬۰۰۰</td><td class="note">مهر</td></tr>
+      </table>
+      <div class="blocknote">
+        آخرین نرخ‌های ثبت‌شده مربوط به شهریور و مهر ۱۴۰۵ است؛ بازار از آن زمان ~۱۰ درصد رشد داشته
+        (برند: بتا/گام، با سرامیک). <b>برای سفارش، استعلام روز الزامی است.</b> حداقل سفارش معمولاً ۵۰۰ عدد.
+      </div>
+    </div>
+
+    <!-- ۱۴) وال پست (واپست) -->
+    <div class="block">
+      <h2>وال‌پست (واپست) <span class="unit">(تومان / هر عدد)</span></h2>
+      <table>
+        <tr><th>نوع</th><th>ابعاد / توضیح</th><th>بازه قیمت †</th></tr>
+        <tr><td class="size">منقطع (کوتاه)</td><td class="note">۲۰ تا ۵۰ سانتی، ورق سیاه ۲ میل</td><td class="est">۶۶٬۰۰۰ – ۳۹۰٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">کناری ۳ متری</td><td class="note">دیوار ۱۰ سانتی، ورق سیاه</td><td class="est">۵۹۳٬۰۰۰ – ۱٬۹۸۰٬۰۰۰</td></tr>
+        <tr><td class="size">کناری ۳ متری</td><td class="note">دیوار ۱۵ سانتی، ورق سیاه</td><td class="est">۷۴۲٬۰۰۰ – ۲٬۳۴۰٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">کناری ۳ متری</td><td class="note">دیوار ۲۰ سانتی، ورق سیاه</td><td class="est">۱٬۱۰۰٬۰۰۰+</td></tr>
+        <tr><td class="size">وادار میانی H</td><td class="note">۳ متری، ورق سیاه</td><td class="est">۱٬۱۴۰٬۰۰۰ – ۳٬۹۳۵٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">گالوانیزه ۳ متری</td><td class="note">عرض ۱۰ تا ۱۵</td><td class="est">۲٬۰۵۰٬۰۰۰ – ۴٬۷۰۰٬۰۰۰</td></tr>
+      </table>
+      <div class="blocknote">
+        بازه‌ها بر اساس منابع مرداد تا آبان ۱۴۰۵ (سینی‌کابل پارسیان، ثامن‌تجارت، آهن آنلاین، tsbargh)
+        و بسته به ضخامت ورق، نوع ساخت و برند بسیار متفاوت است؛ <b>استعلام لحظه‌ای الزامی</b>.
+        نصب (دستمزد) هر واحد تا ۳ متر: ۱۷۵٬۰۰۰ – ۲۵۰٬۰۰۰ تومان.
+      </div>
+    </div>
+
+    <!-- ۱۵) تیرچه -->
+    <div class="block">
+      <h2>تیرچه <span class="unit">(بتنی: تومان / هر متر — کرومیت: تومان / کیلو)</span></h2>
+      <table>
+        <tr><th>نوع (آرماتور بالا + پایین)</th><th>امروز</th><th>دیروز</th></tr>
+        <tr><td class="size">تیرچه بتنی ۱۰ + ۲×۱۰</td><td class="today">۴۷۴٬۰۰۰</td><td class="yday">۴۷۴٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۱۰ + ۲×۱۲ (+تقویت)</td><td class="today">۵۳۹٬۰۰۰</td><td class="yday">۵۳۹٬۰۰۰</td></tr>
+        <tr><td class="size">۱۲ + ۲×۱۲</td><td class="today">۵۷۷٬۰۰۰</td><td class="yday">۵۷۷٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۱۴ + ۱۲</td><td class="today">۶۲۸٬۰۰۰</td><td class="yday">۶۲۸٬۰۰۰</td></tr>
+        <tr><td class="size">۱۴ + ۲×۱۴</td><td class="today">۶۹۷٬۰۰۰</td><td class="yday">۶۹۷٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">۱۶ + ۱۴ (+تقویت سرتاسر)</td><td class="today">۷۶۹٬۰۰۰</td><td class="yday">۷۶۹٬۰۰۰</td></tr>
+        <tr><td class="size">۱۶ + ۲×۱۶</td><td class="today">۸۳۷٬۰۰۰</td><td class="yday">۸۳۷٬۰۰۰</td></tr>
+        <tr class="alt"><td class="size">تیرچه کرومیت (فلزی) †</td><td class="est">≈۱۰۵٬۰۰۰/کیلو</td><td class="yday">—</td></tr>
+      </table>
+      <div class="blocknote">
+        تیرچه بتنی: کارخانه تیرچه پاسارگاد، ۱۲ آذر (قیمت هر متر، شامل بتن پاشنه). † کرومیت: شهر مفتول، ۲۳ مهر (+ ارزش افزوده).
+        تیرچه پیش‌تنیده و ابعاد خاص: استعلام.
+      </div>
+    </div>
+
+    <!-- جعبه سایر سایزها -->
+    <div class="otherbox">
+      سایر سایزها و اقلام
+      <small>میلگرد کوره‌ای، خاموت، مفتول، لوله درزدار، تیرآهن لانه‌زنبوری، ورق استیل، نبشی ناب‌تبریز<br>همه روزه — استعلام تلفنی: ۰۹۱۲-۰۰۰-۰۰۰۰</small>
+    </div>
+
+    <!-- جعبه شرایط فروش -->
+    <div class="otherbox" style="background:#fde8e8; color:#a00;">
+      شرایط فروش
+      <small style="color:#333">
+        قیمت‌ها بدون ارزش افزوده ۱۰٪ — پرداخت نقدی<br>
+        حمل و تخلیه جداگانه — بارگیری از ساعت ۸ صبح تا ۶ عصر<br>
+        استعلام لحظه‌ای قبل از مراجعه الزامی است
+      </small>
+    </div>
+
+    <!-- جعبه نمونه -->
+    <div class="otherbox" style="background:#e8f5e9; color:#1b5e20;">
+      نمونه تابلوی خرده‌فروشی
+      <small style="color:#333">
+        فرمت مشابه تابلوهای بازار آهن تهران<br>
+        (عنوان قرمز — امروز قرمز / دیروز مشکی — وزن شاخه)
+      </small>
+    </div>
+
+  </div><!-- /grid -->
+
+  <!-- پاورقی -->
+  <div class="footer">
+    <b>منابع قیمت (آخرین بازبینی وب، ۱۹ آذر ۱۴۰۵):</b>
+    دنیای معدن (جدول کامل ۱۸ آذر) • تجارت‌نیوز و روزنامه تعادل (۱۹ آذر) • خبرگزاری صداوسیما — قیمت نهاده‌های ساختمانی (۱۹ آذر) •
+    آهن پخش (۶ و ۱۰ آذر) • آهن آنلاین (۷ تا ۱۶ آذر) • آهن صد (۱۳ و ۱۶ آذر) • مرکزآهن (۷ آذر) • گزارش بورس (۱۴ آذر) •
+    آهن پرایس (۱۹ آذر) • همراه‌فلز • امروز آهن • شهر آهن • شهر مفتول و تیرچه پاسارگاد (۱۲ آذر) • آسرون، فردافولاد، آهنگر (مهر) •
+    فولاد جهان‌مهر (لچکی) • سینی‌کابل پارسیان، ثامن‌تجارت، tsbargh (وال‌پست).
+    <div class="legend">
+      <b>راهنمای علائم:</b>
+      قرمز پررنگ = قیمت امروز/تغییرات امروز • مشکی = قیمت دیروز •
+      † = نرخ ثبت‌شده در تاریخ قدیمی‌تر یا <b>تخمین</b> (روش تخمین در پاورقی همان بلوک نوشته شده) •
+      «استعلام» = قیمت لحظه‌ای تلفنی اعلام می‌شود.
+      <br>
+      <b>وضعیت راستی‌آزمایی:</b> قیمت‌های بدون † از جدول‌های روز ۱۸ و ۱۹ آذر چند منبع مستقل تأیید شده‌اند؛
+      قیمت‌های دارای † تاریخ منبع دارند و قبل از معامله باید به‌روز شوند.
+      این تابلو «نمونه» است — نام، تلفن و آدرس بنگاه را پیش از چاپ جایگزین کنید.
+      <br>
+      <b>تذکر:</b> قیمت‌های کارخانه‌ای و بنگاهی ممکن است تا چند درصد با هم تفاوت داشته باشند؛ مالیات بر ارزش افزوده، حمل و بارگیری جدگانه محاسبه می‌شود.
+    </div>
+  </div>
+
+</div><!-- /board -->
+
+<script>
+  // تبدیل ارقام لاتین به فارسی در کل صفحه (مثل تابلوهای دست‌نویس بازار)
+  (function toPersian(node) {
+    node.childNodes.forEach(function (child) {
+      if (child.nodeType === 3) {
+        child.data = child.data.replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; });
+      } else if (child.nodeType === 1 && child.tagName !== 'SCRIPT') {
+        toPersian(child);
+      }
+    });
+  })(document.body);
+</script>
+</body>
+</html>
