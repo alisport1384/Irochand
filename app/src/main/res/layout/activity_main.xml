@@ -22,13 +22,6 @@
             android:textSize="18sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/variant_text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:textColor="#ffd34d"
-            android:textSize="12sp" />
     </LinearLayout>
 
     <!-- بالای اپ: درصد مالیات x — دستی و قابل تغییر -->
@@ -153,6 +146,24 @@
             android:ellipsize="end"
             android:gravity="start|center_vertical" />
     </LinearLayout>
+
+    <!-- فیلتر نمایش کالا (جست‌وی سریع در ردیف‌های بورد فعال) -->
+    <EditText
+        android:id="@+id/filter_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="38dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp"
+        android:layout_marginBottom="2dp"
+        android:hint="🔍 جست‌وی کالا… (مثلاً: میلگرد ۱۴ یا ورق ۲)"
+        android:inputType="text"
+        android:textSize="13sp"
+        android:textColor="#111111"
+        android:textColorHint="#8A7B5C"
+        android:background="#FFFFFF"
+        android:padding="8dp"
+        android:gravity="center_vertical" />
 
     <android.webkit.WebView
         android:id="@+id/webview"

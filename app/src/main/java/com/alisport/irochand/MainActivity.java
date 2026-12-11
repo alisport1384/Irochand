@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.View;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -60,6 +61,7 @@ public class MainActivity extends Activity {
     private Button btnRefresh;
     private TextView statusText;
     private EditText taxInput;
+    private EditText filterInput;
     private SharedPreferences prefs;
     private int activeTab = 0; // 0 = تابلوی کشوری، 1 = تابلوی مشهد، 2 = گزارش
     private int fetchSeq = 0;
@@ -68,9 +70,6 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
-        TextView variantText = findViewById(R.id.variant_text);
-        variantText.setText(getString(R.string.variant_desc));
 
         webView = findViewById(R.id.webview);
         WebSettings settings = webView.getSettings();
@@ -87,7 +86,10 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
-                view.postDelayed(() -> applyTaxToPage(), 350);
+                view.postDelayed(() -> {
+                    applyTaxToPage();
+                    applyFilterToPage();
+                }, 350);
             }
         });
 
@@ -101,6 +103,21 @@ public class MainActivity extends Activity {
         tabMashhad.setOnClickListener(v -> selectTab(1));
         tabReport.setOnClickListener(v -> selectTab(2));
         btnRefresh.setOnClickListener(v -> loadData(true));
+
+        // فیلتر نمایش کالا: با هر تایپ، ردیف‌های بورد فعال غیرمرتب‌شده پنهان می‌شوند
+        filterInput = findViewById(R.id.filter_input);
+        filterInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) { }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                applyFilterToPage();
+            }
+        });
 
         // بالای اپ: درصد مالیات x — دستی، ماندگار بین اجراها
         prefs = getSharedPreferences("irochand", MODE_PRIVATE);
@@ -143,6 +160,9 @@ public class MainActivity extends Activity {
     private void selectTab(int tab) {
         activeTab = tab;
         highlight(tab);
+        if (filterInput != null) {
+            filterInput.setVisibility(tab == 2 ? View.GONE : View.VISIBLE);
+        }
         if (tab == 2) {
             webView.loadUrl("file:///android_asset/report.html");
         } else {
@@ -234,6 +254,35 @@ public class MainActivity extends Activity {
             webView.evaluateJavascript(buildTaxJs(x), null);
         } catch (Throwable ignored) {
         }
+    }
+
+    private void applyFilterToPage() {
+        try {
+            String q = filterInput == null ? "" : String.valueOf(filterInput.getText());
+            webView.evaluateJavascript(buildFilterJs(q), null);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** فیلتر نمایش کالا — بدون regex و بدون backslash (ایمن در رشته جاوا). */
+    private String buildFilterJs(String q) {
+        String s = q == null ? "" : q.replace("'", "");
+        return "(function(q){try{"
+                + "function en(t){var r='';for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);var d='';"
+                + "if(c>=0x06F0&&c<=0x06F9){d=String.fromCharCode(c-0x06F0+48);}"
+                + "else if(c>=0x0660&&c<=0x0669){d=String.fromCharCode(c-0x0660+48);}"
+                + "else{d=t.charAt(i);}r+=d;}return r;}"
+                + "q=en(q).toLowerCase().trim();"
+                + "var rows=document.querySelectorAll('tr[data-rid]');"
+                + "var bs=document.querySelectorAll('.block');var i,j,k;"
+                + "if(!q){for(i=0;i<rows.length;i++){rows[i].style.display='';}"
+                + "for(j=0;j<bs.length;j++){bs[j].style.display='';}return;}"
+                + "for(i=0;i<rows.length;i++){var t=en(rows[i].textContent||'').toLowerCase();"
+                + "rows[i].style.display=(t.indexOf(q)>-1)?'':'none';}"
+                + "for(j=0;j<bs.length;j++){var rr=bs[j].querySelectorAll('tr[data-rid]');var any=false;"
+                + "for(k=0;k<rr.length;k++){if(rr[k].style.display!=='none'){any=true;break;}}"
+                + "bs[j].style.display=any?'':'none';}"
+                + "}catch(e){}})('" + s + "')";
     }
 
     private String buildTaxJs(int x) {

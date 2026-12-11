@@ -21,7 +21,6 @@ android {
             dimension = "abi"
             applicationId = "com.alisport.irochand.v7a"
             resValue("string", "app_name", "آهن‌چند ۳۲ بیت")
-            resValue("string", "variant_desc", "armeabi-v7a — نسخه ۳۲ بیتی")
             ndk {
                 abiFilters += "armeabi-v7a"
             }
@@ -30,7 +29,6 @@ android {
             dimension = "abi"
             applicationId = "com.alisport.irochand.v8a"
             resValue("string", "app_name", "آهن‌چند ۶۴ بیت")
-            resValue("string", "variant_desc", "arm64-v8a — نسخه ۶۴ بیتی")
             ndk {
                 abiFilters += "arm64-v8a"
             }
