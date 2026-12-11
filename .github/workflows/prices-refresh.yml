@@ -4,6 +4,7 @@ on:
   schedule:
     # هر ۳ ساعت (به وقت UTC) — داده در اپ آنلاین تازه می‌شود
     # دقیقه ۱۷ به‌جای ۳۰: هم شلوغی ابتدای ساعت را دور می‌زند، هم ثبت مجدد scheduler
+    # (touch: ثبت مجدد با ایمیل مدرن حساب — 54475997+alisport1384@users.noreply.github.com)
     - cron: '17 */3 * * *'
   workflow_dispatch:
 
